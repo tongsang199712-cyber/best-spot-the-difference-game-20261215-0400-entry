@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Peeks — spot the difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hud">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1>Twin Peeks</h1>
+        <p id="hud-scene">Spot the difference</p>
+      </div>
+    </div>
+    <div class="counter" aria-live="polite">
+      <span id="hud-found">0 of 5</span>
+      <span id="hud-remaining">5 to find</span>
+    </div>
+    <div class="chips">
+      <div class="chip"><label>Score</label><strong id="hud-score">0</strong></div>
+      <div class="chip" id="chip-combo"><label>Combo</label><strong id="hud-combo">×1</strong></div>
+      <div class="chip"><label>Mistakes</label><strong id="hud-mistakes">0</strong></div>
+      <div class="chip"><label>Hints</label><strong id="hud-hints">3</strong></div>
+    </div>
+  </header>
+
+  <div class="timer" aria-hidden="true">
+    <div class="timer-track"><div id="timer-fill"></div></div>
+    <span id="timer-text">2:30</span>
+  </div>
+
+  <main class="stage" id="stage">
+    <section class="panel" id="panel-a">
+      <div class="panel-label label-a">ORIGINAL</div>
+      <canvas id="canvas-a" width="1120" height="840"></canvas>
+    </section>
+    <section class="panel" id="panel-b">
+      <div class="panel-label label-b">THE TWIN</div>
+      <canvas id="canvas-b" width="1120" height="840"></canvas>
+    </section>
+    <div id="card" class="card hidden" role="dialog" aria-modal="true"></div>
+  </main>
+
+  <footer class="controls">
+    <div class="buttons">
+      <button id="btn-hint" type="button">Hint <kbd>H</kbd></button>
+      <button id="btn-mag" type="button">Magnifier <kbd>M</kbd></button>
+      <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">Restart <kbd>R</kbd></button>
+    </div>
+    <p id="msg" aria-live="polite">Click a difference in either picture.</p>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

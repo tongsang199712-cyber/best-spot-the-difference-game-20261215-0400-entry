@@ -1,0 +1,392 @@
+/* Twin Peeks — page layout, HUD, panels and cards.
+   The stage is sized for a desktop window: two 4:3 panels side by side
+   under a compact HUD, with the timer bar always in view. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #10172b;
+  color: #eef2ff;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 500px at 20% -10%, #27356b 0%, rgba(39, 53, 107, 0) 60%),
+    radial-gradient(900px 500px at 85% -10%, #4a2b5e 0%, rgba(74, 43, 94, 0) 55%),
+    #10172b;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 16px 14px;
+}
+
+/* ---------- HUD ---------- */
+
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 210px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 35% 40%, #ffd166 0 5px, rgba(255, 209, 102, 0) 6px),
+    linear-gradient(135deg, #3a86ff 0 50%, #ff5d8f 50% 100%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  flex: none;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 0.4px;
+  line-height: 1.05;
+}
+
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #aebadd;
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  background: #1b2547;
+  border: 1px solid #33427a;
+  border-radius: 14px;
+  padding: 8px 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+#hud-found {
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffd166;
+  letter-spacing: 0.5px;
+}
+
+#hud-remaining {
+  font-size: 17px;
+  font-weight: 700;
+  color: #8be9c9;
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: #1b2547;
+  border: 1px solid #33427a;
+  border-radius: 12px;
+  padding: 6px 12px;
+  min-width: 82px;
+  text-align: center;
+}
+
+.chip label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #8fa0cc;
+}
+
+.chip strong {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.chip.hot {
+  border-color: #ff9f43;
+  background: #3a2a1a;
+}
+
+.chip.hot strong { color: #ffb35c; }
+
+/* ---------- Timer ---------- */
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 12px;
+}
+
+.timer-track {
+  flex: 1;
+  height: 14px;
+  background: #0a0f20;
+  border: 1px solid #33427a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#timer-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #2ed573, #7bed9f);
+  border-radius: 8px;
+  transition: width 0.15s linear;
+}
+
+#timer-fill.low {
+  background: linear-gradient(90deg, #ff4757, #ff6b81);
+}
+
+#timer-text {
+  font-size: 19px;
+  font-weight: 800;
+  min-width: 52px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#timer-text.low {
+  color: #ff6b81;
+}
+
+/* ---------- Stage and panels ---------- */
+
+.stage {
+  position: relative;
+  display: flex;
+  gap: 14px;
+}
+
+.panel {
+  flex: 1;
+  background: #0a0f20;
+  border: 2px solid #33427a;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.panel-label {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-align: center;
+  padding: 6px 0 5px;
+}
+
+.label-a { background: #2456a6; color: #dbeafe; }
+.label-b { background: #8e2f5c; color: #ffe4ef; }
+
+.panel canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  cursor: crosshair;
+}
+
+.panel canvas.mag-on { cursor: none; }
+
+/* ---------- Controls ---------- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.buttons button {
+  background: #24315e;
+  color: #eef2ff;
+  border: 1px solid #46579c;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.buttons button:hover { background: #2e3f7c; }
+.buttons button:disabled { opacity: 0.45; cursor: default; }
+.buttons button.on { background: #7a4a12; border-color: #ff9f43; }
+
+.buttons kbd {
+  background: #10172b;
+  border: 1px solid #46579c;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+#msg {
+  margin: 0;
+  font-size: 15px;
+  color: #c7d2f5;
+  min-height: 20px;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 11, 24, 0.62);
+  border-radius: 14px;
+  z-index: 5;
+}
+
+.card.hidden { display: none; }
+
+.card-box {
+  background: #1b2547;
+  border: 2px solid #46579c;
+  border-radius: 18px;
+  padding: 22px 28px;
+  max-width: 640px;
+  width: calc(100% - 48px);
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+.card-box h2 {
+  margin: 0 0 6px;
+  font-size: 30px;
+}
+
+.card-box p {
+  margin: 6px 0;
+  color: #c7d2f5;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.card-box .stars {
+  font-size: 38px;
+  letter-spacing: 6px;
+  color: #ffd166;
+  margin: 8px 0 2px;
+  text-shadow: 0 3px 10px rgba(255, 209, 102, 0.35);
+}
+
+.card-box .stars .dim { color: #3d4a7d; text-shadow: none; }
+
+.card-box table {
+  margin: 10px auto 4px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.card-box td {
+  padding: 3px 14px;
+  text-align: left;
+  color: #c7d2f5;
+}
+
+.card-box td:last-child {
+  text-align: right;
+  font-weight: 800;
+  color: #eef2ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.card-actions button {
+  background: #2ed573;
+  color: #06281a;
+  border: none;
+  border-radius: 11px;
+  padding: 11px 22px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.card-actions button.secondary {
+  background: #24315e;
+  color: #eef2ff;
+  border: 1px solid #46579c;
+}
+
+.card-actions button:hover { filter: brightness(1.08); }
+
+.howto {
+  text-align: left;
+  margin: 12px auto 4px;
+  max-width: 520px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #c7d2f5;
+}
+
+.howto b { color: #ffd166; }
+
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px auto 4px;
+  max-width: 560px;
+}
+
+.scene-tile {
+  background: #24315e;
+  border: 1px solid #46579c;
+  border-radius: 12px;
+  padding: 10px 8px;
+  color: #eef2ff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.scene-tile:hover { background: #2e3f7c; }
+.scene-tile.locked { opacity: 0.45; cursor: default; }
+
+.scene-tile .tile-name {
+  display: block;
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.scene-tile .tile-meta { color: #aebadd; font-size: 12px; }
+.scene-tile .tile-stars { color: #ffd166; font-size: 13px; letter-spacing: 2px; }
+.scene-tile .tile-stars .dim { color: #3d4a7d; }

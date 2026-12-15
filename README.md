@@ -1,8 +1,8 @@
 # Twin Peeks — spot the difference
 
 [![make.fun](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/c/best-spot-the-difference-game-20261215-0400)
-[![rank](https://make.fun/badge/tongsang199712-cyber/best-spot-the-difference-game-20261215-0400-entry/rank.svg)](https://make.fun/c/best-spot-the-difference-game-20261215-0400)
-[![reward](https://make.fun/badge/tongsang199712-cyber/best-spot-the-difference-game-20261215-0400-entry/reward.svg)](https://make.fun/c/best-spot-the-difference-game-20261215-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/tongsang199712-cyber/best-spot-the-difference-game-20261215-0400-entry/rank.svg)](https://make.fun/c/best-spot-the-difference-game-20261215-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/tongsang199712-cyber/best-spot-the-difference-game-20261215-0400-entry/reward.svg)](https://make.fun/c/best-spot-the-difference-game-20261215-0400)
 
 A spot-the-difference game with two near-identical painted pictures side by side.
 Find every difference before the timer drains.
